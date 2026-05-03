@@ -28,10 +28,7 @@ interface JokeData {
   joke?: string
 }
 
-interface ExchangeRateData {
-  base: string
-  rates: Record<string, number>
-}
+
 
 export default function Home() {
   // 状态管理
@@ -41,7 +38,7 @@ export default function Home() {
   const [quote, setQuote] = useState<QuoteData | null>(null)
   const [joke, setJoke] = useState<JokeData | null>(null)
   const [catImage, setCatImage] = useState<string | null>(null)
-  const [exchangeRates, setExchangeRates] = useState<ExchangeRateData | null>(null)
+
   const [time, setTime] = useState(new Date())
 
   // 实时时间更新
@@ -88,26 +85,15 @@ export default function Home() {
     return weatherCodes[code] || '未知'
   }
 
-  // 获取IP定位
+  // 获取定位（直接使用大连作为默认位置）
   const fetchLocation = async () => {
-    try {
-      const response = await fetch('https://get.geojs.io/v1/ip/geo.json')
-      const data = await response.json()
-      setLocation({
-        city: data.city || '未知',
-        country: data.country || '未知',
-        latitude: parseFloat(data.latitude) || 0,
-        longitude: parseFloat(data.longitude) || 0
-      })
-    } catch (error) {
-      console.error('获取定位失败:', error)
-      setLocation({
-        city: '北京',
-        country: '中国',
-        latitude: 39.9042,
-        longitude: 116.4074
-      })
-    }
+    // 直接设置大连位置
+    setLocation({
+      city: '大连',
+      country: '中国',
+      latitude: 38.9140,
+      longitude: 121.6147
+    })
   }
 
   // 获取天气信息
@@ -184,23 +170,6 @@ export default function Home() {
   }
 
   // 获取汇率
-  const fetchExchangeRates = async () => {
-    try {
-      const response = await fetch('https://api.frankfurter.app/latest')
-      const data = await response.json()
-      setExchangeRates(data)
-    } catch (error) {
-      console.error('获取汇率失败:', error)
-      setExchangeRates({
-        base: 'EUR',
-        rates: {
-          CNY: 7.24,
-          EUR: 0.92,
-          JPY: 149.50
-        }
-      })
-    }
-  }
 
   // 初始化数据
   useEffect(() => {
@@ -211,8 +180,7 @@ export default function Home() {
           fetchLocation(),
           fetchQuote(),
           fetchJoke(),
-          fetchCatImage(),
-          fetchExchangeRates()
+          fetchCatImage()
         ])
       } catch (err) {
         console.error('初始化数据失败:', err)
@@ -236,8 +204,7 @@ export default function Home() {
     Promise.all([
       fetchQuote(),
       fetchJoke(),
-      fetchCatImage(),
-      fetchExchangeRates()
+      fetchCatImage()
     ]).finally(() => {
       setLoading(false)
     })
@@ -324,40 +291,7 @@ export default function Home() {
             )}
           </div>
 
-          {/* 汇率卡片 */}
-          <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-            <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
-              <span className="text-2xl mr-2">💱</span>
-              汇率查询
-            </h3>
-            {exchangeRates ? (
-              <div className="space-y-2">
-                <p className="text-gray-600 mb-3">基准货币：{exchangeRates.base}</p>
-                <div className="space-y-2">
-                  {exchangeRates.rates.CNY && (
-                    <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
-                      <span className="font-medium">🇨🇳 CNY</span>
-                      <span className="text-blue-600 font-bold">{exchangeRates.rates.CNY.toFixed(4)}</span>
-                    </div>
-                  )}
-                  {exchangeRates.rates.EUR && (
-                    <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
-                      <span className="font-medium">🇪🇺 EUR</span>
-                      <span className="text-blue-600 font-bold">{exchangeRates.rates.EUR.toFixed(4)}</span>
-                    </div>
-                  )}
-                  {exchangeRates.rates.JPY && (
-                    <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
-                      <span className="font-medium">🇯🇵 JPY</span>
-                      <span className="text-blue-600 font-bold">{exchangeRates.rates.JPY.toFixed(2)}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <p className="text-gray-500">加载中...</p>
-            )}
-          </div>
+
 
           {/* 名言卡片 */}
           <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">

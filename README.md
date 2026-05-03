@@ -5,7 +5,6 @@
 ## 功能特性
 
 - 🌤️ **天气预报** - 基于Open-Meteo API的实时天气信息
-- 💱 **汇率查询** - 基于Frankfurter API的实时汇率数据
 - 💭 **每日一句** - 每日励志名言（含备用名言库）
 - 😄 **今日一笑** - 每日笑话，轻松一下
 - 🐱 **今日萌宠** - 随机猫咪图片，治愈心情
@@ -25,7 +24,6 @@
 | API | 用途 | 是否需要认证 |
 |-----|------|-------------|
 | [Open-Meteo](https://open-meteo.com/) | 天气预报 | ❌ 不需要 |
-| [Frankfurter](https://api.frankfurter.app/) | 汇率查询 | ❌ 不需要 |
 | [GeoJS](https://get.geojs.io/) | IP定位 | ❌ 不需要 |
 | [Quotable](https://api.quotable.io/) | 名言获取 | ❌ 不需要 |
 | [JokeAPI](https://sv443.net/jokeapi/v2/) | 笑话获取 | ❌ 不需要 |
